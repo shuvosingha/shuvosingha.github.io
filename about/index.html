@@ -1,0 +1,22 @@
+---
+layout: default
+title: About Me
+---
+<section class="about"><img src="{{ site.data.profile.photo | relative_url }}" alt="Profile photograph placeholder" width="240" height="288">
+<div><h1 class="serif">{{ site.data.profile.name }}</h1><p class="sub">{{ site.data.profile.title }}</p>
+<p>Veterinarian and epidemiologist (PhD, University of Milano; MSc Epidemiology, CVASU) working on One Health, zoonotic disease surveillance, antimicrobial resistance and milk safety. Currently Field Research Officer (public health epidemiologist) at the One Health Research Unit, icddr,b, Dhaka. <em>Edit this biography in about/index.html.</em></p>
+<p>{% for l in site.data.profile.links %}<a href="{{ l[1] }}" rel="noopener">{{ l[0] | capitalize }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}</p></div></section>
+<h2 class="serif">Research interests</h2><ul class="cols2"><li>One Health and epidemiology</li><li>Zoonotic and emerging infectious diseases</li><li>Antimicrobial resistance</li><li>Veterinary public health</li><li>Food safety and foodborne pathogens</li><li>Dairy and animal health</li><li>Infectious disease surveillance</li><li>Outbreak investigation</li><li>Molecular epidemiology and genomic surveillance</li></ul>
+<h2 class="serif">Academic background</h2><ul>
+<li><strong>PhD</strong>, Veterinary Medicine and Animal Science, University of Milano (2023). Thesis: <em>Water buffalo milk chain in Bangladesh</em></li>
+<li><strong>MSc Epidemiology</strong>, Chattogram Veterinary and Animal Sciences University (CVASU), 2019</li>
+<li><strong>DVM</strong>, CVASU, 2017</li>
+<li>Visiting PhD student, Utrecht University, the Netherlands (2023)</li></ul>
+<h2 class="serif">Professional experience</h2><ul>
+<li><strong>Field Research Officer</strong>, One Health Research Unit, icddr,b, Dhaka (Nov 2025 – present)</li>
+<li><strong>Laboratory Coordinator</strong>, USAID Bangladesh Systems Strengthening for One Health Activity, DAI Global (Sep 2024 – Mar 2025)</li>
+<li><strong>Postdoctoral Research Fellow</strong>, Udder Health Bangladesh, CVASU (Sep 2023 – Aug 2024)</li>
+<li><strong>PhD Research Fellow</strong>, Udder Health Bangladesh, CVASU (2019 – 2023)</li>
+<li><strong>Research Assistant</strong>, CVASU (2018 – 2019)</li></ul>
+<h2 class="serif">Technical and methodological expertise</h2><p>Epidemiological study design; regression and survival analysis (R, Stata, SPSS); bacterial culture, antimicrobial susceptibility testing, MALDI-TOF, real-time PCR, 16S rRNA sequencing; bacterial whole-genome sequence analysis; outbreak investigation; scientific writing and manuscript review (Reviewing Editor, Springer Nature).</p>
+<h2 class="serif">Research collaborations</h2><p>University of Milano; SVA and SLU (Sweden); Utrecht University; CVASU; Department of Livestock Services, IEDCR and the Ministry of Health and Family Welfare (Bangladesh).</p>

@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="article"><p class="meta">{{ page.status }} &middot; {{ page.duration }}</p><h1 class="serif">{{ page.title }}</h1><p class="sub">{{ page.summary }}</p>
+<dl class="facts"><dt>Funding</dt><dd>{{ page.funder | default: "Not specified" }}</dd>
+<dt>Study locations</dt><dd>{{ page.locations | join: ", " }}</dd>
+<dt>Collaborating institutions</dt><dd>{{ page.institutions | join: "; " }}</dd></dl>
+<h2 class="serif">Background</h2><p>{{ page.background }}</p>
+<h2 class="serif">Objectives</h2><ul>{% for o in page.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+<h2 class="serif">Methodology</h2><p>{{ page.methodology }}</p>
+<h2 class="serif">Key activities</h2><ul>{% for o in page.activities %}<li>{{ o }}</li>{% endfor %}</ul>
+{% if page.outputs.size > 0 %}<h2 class="serif">Outputs</h2><ul>{% for o in page.outputs %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+<div class="prose">{{ content }}</div></article>

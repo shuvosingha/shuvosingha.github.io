@@ -1,0 +1,19 @@
+title: Shuvo Singha
+description: Life Science Researcher | Public Health Epidemiologist | One Health Researcher
+url: "https://YOUR-USERNAME.github.io"   # EDIT: your GitHub Pages URL (or custom domain)
+baseurl: ""                              # EDIT: "/repo-name" only if the repo is not USERNAME.github.io
+author: Shuvo Singha
+email: your.email@example.com            # EDIT: used by the "Get In Touch" button
+newsletter_endpoint: ""                  # EDIT: see README section 6. Empty = not configured
+permalink: /blog/:year/:month/:title/
+plugins: [jekyll-seo-tag, jekyll-sitemap, jekyll-feed]
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+  - scope: {path: "", type: projects}
+    values: {layout: project}
+exclude: [README.md, Gemfile, Gemfile.lock]

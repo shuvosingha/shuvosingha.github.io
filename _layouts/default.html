@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f3d4c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='serif'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body data-base="{{ site.baseurl }}" data-endpoint="{{ site.newsletter_endpoint }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="{{ '/' | relative_url }}" aria-label="Shuvo Singha, research blog"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0f3d4c"/><text x="16" y="22" text-anchor="middle" font-size="16" fill="#fff" font-family="serif">SS</text></svg><span>Shuvo Singha</span></a>
+<button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+<nav id="menu" aria-label="Main"><ul>
+<li><a href="{{ '/about/' | relative_url }}">About Me</a></li>
+<li class="dd"><button aria-expanded="false">Projects &#9662;</button><ul>
+{% assign ps = site.projects | sort: "order" %}{% for p in ps %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+<li><a href="{{ '/projects/' | relative_url }}"><em>All projects</em></a></li></ul></li>
+<li class="dd"><button aria-expanded="false">Work &#9662;</button><ul>
+<li><a href="{{ '/work/publications/' | relative_url }}">Publications</a></li>
+<li><a href="{{ '/work/presentations/' | relative_url }}">Presentations</a></li>
+<li><a href="{{ '/work/posters/' | relative_url }}">Posters</a></li></ul></li>
+<li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<main id="main" class="wrap">{{ content }}</main>
+<section id="contact" class="contact"><div class="wrap">
+<h2 class="serif">Want to collaborate, discuss research, or connect?</h2>
+<p>I welcome opportunities for research collaboration, scientific discussions, academic networking, and interdisciplinary One Health initiatives.</p>
+<p><a class="btn" href="mailto:{{ site.email }}">Get In Touch</a>
+&nbsp; <a href="{{ site.data.profile.links.linkedin }}" rel="noopener">LinkedIn</a> &middot; <a href="{{ site.data.profile.links.orcid }}" rel="noopener">ORCID</a></p></div></section>
+<footer><div class="wrap foot">
+<div><strong>{{ site.data.profile.name }}</strong><br>{{ site.data.profile.tagline }}<br><small>&copy; {{ 'now' | date: "%Y" }} Shuvo Singha. All rights reserved.</small></div>
+<form id="news" novalidate method="post" target="_blank"><label for="nemail">Stay updated</label>
+<div class="row"><input id="nemail" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required><button class="btn" type="submit">Subscribe</button></div>
+<p id="nmsg" role="status" aria-live="polite"></p></form></div></footer>
+</body></html>

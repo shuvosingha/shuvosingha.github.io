@@ -1,0 +1,23 @@
+---
+layout: default
+title: Research Blog
+---
+<section class="hero"><h1 class="serif">Research notes &amp; insights</h1>
+<p class="sub">Reflections on One Health, epidemiology, field research and scientific writing.</p>
+<form class="search" role="search" id="sform"><label class="sr" for="q">Search</label>
+<input id="q" type="search" placeholder="Search articles, projects, publications, presentations and posters"><button class="btn" type="submit">Search</button><button type="button" id="clear" class="ghost" hidden>Clear</button></form></section>
+<section id="results" hidden></section>
+<div id="blog">
+{% assign f = site.posts.first %}{% if f %}<article class="featured" id="featured"><p class="meta">Latest &middot; {{ f.category }} &middot; {{ f.date | date: "%-d %B %Y" }}</p><h2 class="serif"><a href="{{ f.url | relative_url }}">{{ f.title }}</a></h2><p>{{ f.excerpt | strip_html }}</p><a href="{{ f.url | relative_url }}">Read Article &rarr;</a></article>{% endif %}
+<div class="cols"><div>
+<div class="filters"><label class="sr" for="fcat">Category</label><select id="fcat"><option value="">All categories</option>{% for c in site.data.categories %}<option>{{ c }}</option>{% endfor %}</select>
+<select id="fyear" aria-label="Year"><option value="">All years</option></select>
+<select id="fmonth" aria-label="Month"><option value="">All months</option>{% for m in (1..12) %}<option value="{{ m | prepend: '0' | slice: -2, 2 }}">{{ m | prepend: '2000-' | append: '-01' | date: '%B' }}</option>{% endfor %}</select>
+<select id="fsort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+<ul id="plist" class="plain">{% for p in site.posts %}
+<li class="post" data-cat="{{ p.category }}" data-year="{{ p.date | date: '%Y' }}" data-month="{{ p.date | date: '%m' }}" data-ts="{{ p.date | date: '%s' }}" {% if forloop.first %}data-first="1"{% endif %}>
+<p class="meta">{{ p.date | date: "%-d %b %Y" }} &middot; <a href="?cat={{ p.category | uri_escape }}" class="catlink">{{ p.category }}</a> &middot; {% assign w = p.content | number_of_words %}{{ w | divided_by: 200 | plus: 1 }} min read</p>
+<h3 class="serif"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.excerpt | strip_html }}</p><a href="{{ p.url | relative_url }}">Read Article &rarr;</a></li>{% endfor %}</ul>
+<p id="empty" hidden>No articles match.</p><button id="more" class="ghost">Load more</button></div>
+<aside><h2 class="serif">Archive</h2>{% assign yrs = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for y in yrs %}<details open><summary>{{ y.name }}</summary><ul class="plain">{% assign ms = y.items | group_by_exp: "p", "p.date | date: '%m'" %}{% for m in ms %}<li><a href="#" class="arch" data-year="{{ y.name }}" data-month="{{ m.name }}">{{ m.items.first.date | date: "%B" }}</a> ({{ m.items.size }})</li>{% endfor %}</ul></details>{% endfor %}</aside></div></div>

@@ -1,0 +1,2 @@
+# Add posters here. Put the PDF in assets/documents/ and set pdf: /assets/documents/file.pdf
+- {title: "PLACEHOLDER: Example poster title", event: "PLACEHOLDER: Conference name", year: 2026, abstract: "Placeholder abstract. Replace or delete this entry.", pdf: ""}

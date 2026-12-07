@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[{% assign first = true %}
+{%- for p in site.posts -%}{% unless first %},{% endunless %}{% assign first = false %}{% capture t %}{{ p.category }} {{ p.tags | join: " " }} {{ p.excerpt | strip_html }} {{ p.content | strip_html | strip_newlines | truncate: 2500 }}{% endcapture %}{"type":"Article","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ t | jsonify }}}
+{%- endfor -%}
+{%- for p in site.projects -%},{% capture t %}{{ p.summary }} {{ p.background }} {{ p.methodology }} {{ p.locations | join: " " }} {{ p.institutions | join: " " }}{% endcapture %}{"type":"Project","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ t | jsonify }}}
+{%- endfor -%}
+{%- for p in site.data.publications -%},{% capture t %}{{ p.authors }} {{ p.journal }} {{ p.year }} {{ p.topics | join: " " }} {{ p.abstract }}{% endcapture %}{"type":"Publication","title":{{ p.title | jsonify }},"url":{{ '/work/publications/' | relative_url | append: '#pub-' | append: forloop.index | jsonify }},"text":{{ t | jsonify }}}
+{%- endfor -%}
+{%- for p in site.data.presentations -%},{"type":"Presentation","title":{{ p.title | jsonify }},"url":{{ '/work/presentations/' | relative_url | jsonify }},"text":{{ p.event | append: ' ' | append: p.location | jsonify }}}
+{%- endfor -%}
+{%- for p in site.data.posters -%},{"type":"Poster","title":{{ p.title | jsonify }},"url":{{ '/work/posters/' | relative_url | jsonify }},"text":{{ p.event | append: ' ' | append: p.abstract | jsonify }}}
+{%- endfor -%}]

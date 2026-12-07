@@ -1,0 +1,8 @@
+---
+layout: default
+title: Posters
+permalink: /work/posters/
+---
+<h1 class="serif">Posters</h1>
+<ul class="plain">{% for p in site.data.posters %}<li class="post"><p class="meta">{{ p.year }} &middot; {{ p.event }}</p><h3 class="serif">{{ p.title }}</h3><p>{{ p.abstract }}</p>
+{% if p.pdf != "" %}<details><summary>Preview poster</summary><object data="{{ p.pdf | relative_url }}" type="application/pdf" width="100%" height="520"></object></details><a href="{{ p.pdf | relative_url }}" download>Download PDF</a>{% endif %}</li>{% endfor %}</ul>

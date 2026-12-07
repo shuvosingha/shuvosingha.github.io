@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="article"><p class="meta"><a href="{{ '/' | relative_url }}?cat={{ page.category | uri_escape }}">{{ page.category }}</a></p>
+<h1 class="serif">{{ page.title }}</h1>{% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
+<p class="meta">By {{ page.author | default: site.author }} &middot; {{ page.date | date: "%-d %B %Y" }}{% if page.updated %} &middot; Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %} &middot; {% assign w = page.content | number_of_words %}{{ w | divided_by: 200 | plus: 1 }} min read</p>
+{% if page.featured_image != "" and page.featured_image %}<img src="{{ page.featured_image | relative_url }}" alt="" loading="lazy">{% endif %}
+<div class="prose">{{ content }}</div>
+<p class="meta">Tags: {% for t in page.tags %}<span class="tag">{{ t }}</span> {% endfor %}</p>
+<p>Share: <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}" rel="noopener">LinkedIn</a> &middot; <a href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | uri_escape }}&text={{ page.title | uri_escape }}" rel="noopener">X</a></p>
+{% assign rel = site.posts | where: "category", page.category | where_exp: "p", "p.url != page.url" | slice: 0, 3 %}
+{% if rel.size > 0 %}<h2 class="serif">Related articles</h2><ul class="plain">{% for p in rel %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="meta">{{ p.date | date: "%b %Y" }}</span></li>{% endfor %}</ul>{% endif %}</article>

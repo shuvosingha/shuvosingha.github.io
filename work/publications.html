@@ -1,0 +1,17 @@
+---
+layout: default
+title: Publications
+permalink: /work/publications/
+---
+<h1 class="serif">Publications</h1><p class="sub">Peer-reviewed journal articles (selected; see <a href="{{ site.data.profile.links.pubmed }}">PubMed</a> and <a href="{{ site.data.profile.links.scholar }}">Google Scholar</a> for the full list).</p>
+<div class="filters"><input id="pq" type="search" placeholder="Search title, author, journal, keyword" aria-label="Search publications">
+<select id="ptopic" aria-label="Topic"><option value="">All topics</option>{% assign tp = site.data.publications | map: "topics" | join: "," | split: "," | uniq | sort %}{% for t in tp %}<option>{{ t | strip }}</option>{% endfor %}</select>
+<select id="psort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+<ol class="plain" id="pubs">{% for p in site.data.publications %}
+<li class="pub" id="pub-{{ forloop.index }}" data-year="{{ p.year }}" data-topics="{{ p.topics | join: '|' }}" data-text="{{ p.title | append: ' ' | append: p.authors | append: ' ' | append: p.journal | append: ' ' | append: p.abstract | downcase | escape }}">
+<p class="meta">{{ p.year }} &middot; {{ p.journal }}{% if p.selected %} &middot; <strong>Selected</strong>{% endif %}</p>
+<h3 class="serif">{{ p.title }}</h3><p class="authors">{{ p.authors }}</p>
+<p class="meta">{% for t in p.topics %}<span class="tag">{{ t }}</span> {% endfor %}</p>
+{% if p.abstract != "" %}<details><summary>Abstract</summary><p>{{ p.abstract }}</p></details>{% endif %}
+<p>{% if p.doi %}<a href="https://doi.org/{{ p.doi }}" rel="noopener">DOI</a>{% endif %}{% if p.pubmed %} &middot; <a href="{{ p.pubmed }}" rel="noopener">PubMed</a>{% endif %}{% if p.fulltext %} &middot; <a href="{{ p.fulltext }}" rel="noopener">Full text</a>{% endif %}</p></li>{% endfor %}</ol>
+<p id="pempty" hidden>No publications match.</p>

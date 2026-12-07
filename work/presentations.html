@@ -1,0 +1,7 @@
+---
+layout: default
+title: Presentations
+permalink: /work/presentations/
+---
+<h1 class="serif">Presentations</h1>
+<ul class="plain">{% for p in site.data.presentations %}<li class="post"><p class="meta">{{ p.date }} &middot; {{ p.type }}</p><h3 class="serif">{{ p.title }}</h3><p>{{ p.event }}, {{ p.location }}</p></li>{% endfor %}</ul>
